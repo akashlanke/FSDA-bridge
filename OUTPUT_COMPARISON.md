@@ -24,7 +24,7 @@ SIGMA = matrix(c(2, 0.5, 0.5, 1), 2, 2)
 | 5 | 4 | 4 | 4.5714286 | 4.57142857142857  | ~1.8e-15 |
 
 **Max difference across all points:** `1.776357e-15`
-**Result:** ✅ **PASS** (well within 1e-9 tolerance)
+**Result:**  **PASS** (well within 1e-9 tolerance)
 **Reference file used:** `code/mahalFS/reference/mahalFS_r_check.csv`
 **Vignette location:** `fsdabridge/vignettes/fsda-examples.Rmd` — "Mahalanobis distances (mahalFS)" section
 **Branch:** `akash-mahalFS` on fork `github.com/akashlanke/FSDA-bridge`
