@@ -98,7 +98,11 @@
 .scalar_string = function(x) {
   paste(as.character(unlist(x, recursive = TRUE, use.names = FALSE)), collapse = " ")
 }
-
+#' Start the FSDA engine
+#' @param routine Optional name of a routine to preload.
+#' @param python Path to Python interpreter (defaults to FSDA_DEV_VENV env var).
+#' @param fsda_root Optional path to FSDA installation.
+#' @export
 start_engine = function(routine = NULL, python = Sys.getenv("FSDA_DEV_VENV"), fsda_root = NULL) {
   # Import the shared Python engine and start a reusable MATLAB engine session.
   reticulate = .require_reticulate()
@@ -114,7 +118,14 @@ start_engine = function(routine = NULL, python = Sys.getenv("FSDA_DEV_VENV"), fs
   class(handle) = "fsda_engine"
   handle
 }
-
+#' Call an FSDA routine
+#' @param handle Engine handle from start_engine().
+#' @param name Name of the FSDA function to call.
+#' @param ... Arguments passed to the routine.
+#' @param nargout Number of output arguments expected.
+#' @param echo_output Whether to print MATLAB console output.
+#' @param options Optional list of additional call options.
+#' @export
 fsda_call = function(handle, name, ..., nargout = 1, echo_output = FALSE, options = NULL) {
   # Routine-agnostic call: positional `...` -> MATLAB positionals (in order), named
   # `...` -> MATLAB name/value pairs. e.g.
@@ -136,7 +147,11 @@ fsda_call = function(handle, name, ..., nargout = 1, echo_output = FALSE, option
   )
   do.call(args[[1]], args[-1])
 }
-
+#' Evaluate a raw MATLAB expression
+#' @param handle Engine handle from start_engine().
+#' @param expr MATLAB expression as a string.
+#' @param nargout Number of output arguments expected.
+#' @export
 eval_m = function(handle, expr, nargout = 1) {
   # Evaluate a MATLAB expression through the engine (table/timetable aware).
   .validate_handle(handle)
@@ -155,14 +170,18 @@ wait_for_figures = function(handle) {
   handle$engine$wait_for_figures()
   invisible(NULL)
 }
-
+#' Stop the FSDA engine
+#' @param handle Engine handle from start_engine().
+#' @export
 stop_engine = function(handle) {
   # MATLAB engine startup is expensive, so callers control shutdown explicitly.
   .validate_handle(handle)
   handle$engine$stop()
   invisible(NULL)
 }
-
+#' Diagnostic info about the engine session
+#' @param handle Engine handle from start_engine().
+#' @export
 diagnostics = function(handle) {
   .validate_handle(handle)
   reticulate = .require_reticulate()
